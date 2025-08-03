@@ -1,0 +1,33 @@
+*{
+    margin: 2px;
+    font-family: sans-serif;
+    text-transform: capitalize;
+}
+body{
+    background: rgb(242, 236, 236);
+
+}
+.midlle{
+    border: 1px solid black;
+    width: 100%;
+    height: 700px;
+    justify-content: center;
+    text-align: center;
+
+}
+div .cene{
+    justify-content: center;
+    text-align: center;
+    margin-top: 200px;
+
+}
+input[type]{
+    width: 250px;
+    height: 30px;
+    border-radius: 7px;
+}
+button{
+    width: 250px;
+    height: 30px;
+}
+
