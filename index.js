@@ -12,7 +12,7 @@ const app = express();
 const PORT = 4000;
 
 dotenv.config();
-// const STREAMHG_API_KEY = '28808i3qemps5djx0krzg';
+
 const STREAMHG_API_KEY = process.env.STREAMHG_API_KEY;
 
 const upload = multer({ dest: 'uploads/' });
@@ -21,18 +21,18 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ✅ Missing videos route (ADD THIS)
+
 app.get('/videos', async (req, res) => {
   try {
     const response = await axios.get(`https://streamhgapi.com/api/file/list?key=${STREAMHG_API_KEY}`);
-    res.json(response.data.result.files); // send array of videos to frontend
+    res.json(response.data.result.files); 
   } catch (err) {
     console.error('Failed to fetch videos:', err.message);
     res.status(500).json({ error: 'Failed to fetch video list.' });
   }
 });
 
-// ✅ Upload route
+
 app.post('/upload', upload.fields([
   { name: 'video', maxCount: 1 },
   { name: 'snapshot', maxCount: 1 }
