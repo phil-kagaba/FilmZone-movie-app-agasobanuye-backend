@@ -22,6 +22,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
+app.get('/', (req, res) => {
+  res.send('FilmZone Backend is live 🚀');
+});
+
+
 app.get('/videos', async (req, res) => {
   try {
     const response = await axios.get(`https://streamhgapi.com/api/file/list?key=${STREAMHG_API_KEY}`);
@@ -104,7 +109,6 @@ app.post('/upload', upload.fields([
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Uploader running on http://localhost:${PORT}`);
+app.listen(process.env.PORT || 4000, () => {
+  console.log(`Uploader running on http://localhost:${process.env.PORT || 4000}`);
 });
-
